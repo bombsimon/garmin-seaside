@@ -3,10 +3,10 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
 import Toybox.System;
-import Toybox.Time.Gregorian;
 import Toybox.Time;
-import Toybox.Weather;
+import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
+import Toybox.Weather;
 
 import Arms;
 
@@ -15,65 +15,53 @@ class SeasideView extends WatchUi.WatchFace {
     private var _isInLowPowerMode as Boolean = false;
 
     // Watchface fonts
-    private var _useLargeFont as Boolean =
-        getPropertyValue("UseLargeFont") as Boolean;
-    private var _largeFont as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.large) as WatchUi.FontResource;
-    private var _mediumFont as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.medium) as WatchUi.FontResource;
-    private var _smallFont as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.small) as WatchUi.FontResource;
-    private var _tinyFont as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.tiny) as WatchUi.FontResource;
-    private var _weatherFontTiny as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.weatherTiny) as WatchUi.FontResource;
-    private var _weatherFontSmall as WatchUi.FontResource =
-        WatchUi.loadResource(Rez.Fonts.weatherSmall) as WatchUi.FontResource;
+    private var _useLargeFont as Boolean = getPropertyValue("UseLargeFont") as Boolean;
+    private var _largeFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.large
+    ) as WatchUi.FontResource;
+    private var _mediumFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.medium
+    ) as WatchUi.FontResource;
+    private var _smallFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.small
+    ) as WatchUi.FontResource;
+    private var _tinyFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.tiny
+    ) as WatchUi.FontResource;
+    private var _weatherFontTiny as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.weatherTiny
+    ) as WatchUi.FontResource;
+    private var _weatherFontSmall as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.weatherSmall
+    ) as WatchUi.FontResource;
 
     // Watchface customization settings
-    private var _bottomInfo as Number =
-        getPropertyValue("BottomInfo") as Number;
-    private var _accentColor as Number =
-        getPropertyValue("AccentColor") as Number;
-    private var _showBatteryThreshold as Number =
-        getPropertyValue("ShowBatteryThreshold") as Number;
-    private var _weatherUnit as Number =
-        getPropertyValue("WeatherUnit") as Number;
+    private var _bottomInfo as Number = getPropertyValue("BottomInfo") as Number;
+    private var _accentColor as Number = getPropertyValue("AccentColor") as Number;
+    private var _showBatteryThreshold as Number = getPropertyValue("ShowBatteryThreshold") as Number;
+    private var _weatherUnit as Number = getPropertyValue("WeatherUnit") as Number;
 
     // Scaling settings. These are static and the same for all devices but setup
     // as properties to make debugging easier when trying out new fonts. Might
     // come in handy if font customization becomes a thing. (Hello from
     // pre-mature optimization land).
-    private var _hourWidthScale as Float =
-        getPropertyValue("HourWidthScale") as Float;
-    private var _hourHeightScale as Float =
-        getPropertyValue("HourHeightScale") as Float;
-    private var _minuteWidthScale as Float =
-        getPropertyValue("MinuteWidthScale") as Float;
-    private var _minuteHeightScale as Float =
-        getPropertyValue("MinuteHeightScale") as Float;
-    private var _dotSizeScale as Float =
-        getPropertyValue("DotSizeScale") as Float;
-    private var _dotHeightScale as Float =
-        getPropertyValue("DotHeightScale") as Float;
-    private var _firstDotWidthScale as Float =
-        getPropertyValue("FirstDotWidthScale") as Float;
-    private var _secondDotWidthScale as Float =
-        getPropertyValue("SecondDotWidthScale") as Float;
-    private var _dayHeightScale as Float =
-        getPropertyValue("DayHeightScale") as Float;
-    private var _dayHeightScaleLargeFont as Float =
-        getPropertyValue("DayHeightScaleLargeFont") as Float;
-    private var _batteryHeightScale as Float =
-        getPropertyValue("BatteryHeightScale") as Float;
-    private var _bottomInfoHeightScale as Float =
-        getPropertyValue("BottomInfoHeightScale") as Float;
-    private var _bottomInfoHeightScaleLargeFont as Float =
-        getPropertyValue("BottomInfoHeightScaleLargeFont") as Float;
-    private var _dateHeightScale as Float =
-        getPropertyValue("DateHeightScale") as Float;
-    private var _weatherIconScale as Float =
-        getPropertyValue("WeatherIconScale") as Float;
+    private var _hourWidthScale as Float = getPropertyValue("HourWidthScale") as Float;
+    private var _hourHeightScale as Float = getPropertyValue("HourHeightScale") as Float;
+    private var _minuteWidthScale as Float = getPropertyValue("MinuteWidthScale") as Float;
+    private var _minuteHeightScale as Float = getPropertyValue("MinuteHeightScale") as Float;
+    private var _dotSizeScale as Float = getPropertyValue("DotSizeScale") as Float;
+    private var _dotHeightScale as Float = getPropertyValue("DotHeightScale") as Float;
+    private var _firstDotWidthScale as Float = getPropertyValue("FirstDotWidthScale") as Float;
+    private var _secondDotWidthScale as Float = getPropertyValue("SecondDotWidthScale") as Float;
+    private var _dayHeightScale as Float = getPropertyValue("DayHeightScale") as Float;
+    private var _dayHeightScaleLargeFont as Float = getPropertyValue("DayHeightScaleLargeFont") as Float;
+    private var _batteryHeightScale as Float = getPropertyValue("BatteryHeightScale") as Float;
+    private var _bottomInfoHeightScale as Float = getPropertyValue("BottomInfoHeightScale") as Float;
+    private var _bottomInfoHeightScaleLargeFont as Float = getPropertyValue(
+        "BottomInfoHeightScaleLargeFont"
+    ) as Float;
+    private var _dateHeightScale as Float = getPropertyValue("DateHeightScale") as Float;
+    private var _weatherIconScale as Float = getPropertyValue("WeatherIconScale") as Float;
 
     // Font dimensions are stored as memeber varaibles to only have to load them
     // once. When loaded the first time, `_dimensionsInitialized` will be set to
@@ -106,8 +94,7 @@ class SeasideView extends WatchUi.WatchFace {
 
     function onSettingsChanged() as Void {
         _bottomInfo = getPropertyValue("BottomInfo") as Number;
-        _showBatteryThreshold =
-            getPropertyValue("ShowBatteryThreshold") as Number;
+        _showBatteryThreshold = getPropertyValue("ShowBatteryThreshold") as Number;
         _weatherUnit = getPropertyValue("WeatherUnit") as Number;
         _accentColor = getPropertyValue("AccentColor") as Number;
         _useLargeFont = getPropertyValue("UseLargeFont") as Boolean;
@@ -124,8 +111,7 @@ class SeasideView extends WatchUi.WatchFace {
 
         var accentColorHex = getPropertyValue("AccentColorHex") as String;
         if (!accentColorHex.equals("")) {
-            var maybeAccentColor =
-                accentColorHex.toNumberWithBase(0x10) as Number?;
+            var maybeAccentColor = accentColorHex.toNumberWithBase(0x10) as Number?;
             if (maybeAccentColor != null) {
                 _accentColor = maybeAccentColor;
             }
@@ -139,13 +125,10 @@ class SeasideView extends WatchUi.WatchFace {
         _firstDotWidthScale = getPropertyValue("FirstDotWidthScale") as Float;
         _secondDotWidthScale = getPropertyValue("SecondDotWidthScale") as Float;
         _dayHeightScale = getPropertyValue("DayHeightScale") as Float;
-        _dayHeightScaleLargeFont =
-            getPropertyValue("DayHeightScaleLargeFont") as Float;
+        _dayHeightScaleLargeFont = getPropertyValue("DayHeightScaleLargeFont") as Float;
         _batteryHeightScale = getPropertyValue("BatteryHeightScale") as Float;
-        _bottomInfoHeightScale =
-            getPropertyValue("BottomInfoHeightScale") as Float;
-        _bottomInfoHeightScaleLargeFont =
-            getPropertyValue("BottomInfoHeightScaleLargeFont") as Float;
+        _bottomInfoHeightScale = getPropertyValue("BottomInfoHeightScale") as Float;
+        _bottomInfoHeightScaleLargeFont = getPropertyValue("BottomInfoHeightScaleLargeFont") as Float;
         _dateHeightScale = getPropertyValue("DateHeightScale") as Float;
         _weatherIconScale = getPropertyValue("WeatherIconScale") as Float;
 
@@ -154,8 +137,7 @@ class SeasideView extends WatchUi.WatchFace {
         _debugMinuteValue = getPropertyValue("DebugMinuteValue") as String;
         _debugDayValue = getPropertyValue("DebugDayValue") as String;
         _debugDateValue = getPropertyValue("DebugDateValue") as String;
-        _debugBottomInfoValue =
-            getPropertyValue("DebugBottomInfoValue") as String;
+        _debugBottomInfoValue = getPropertyValue("DebugBottomInfoValue") as String;
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -187,11 +169,14 @@ class SeasideView extends WatchUi.WatchFace {
         var currentMinute = clockTime.min.format("%02d");
         var dateInfo = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var currentDay = getDayOfWeek(dateInfo.day_of_week as Number);
-        var currentDateString = Lang.format("$1$ $2$ $3$", [
-            dateInfo.day,
-            getMonth(dateInfo.month as Number),
-            dateInfo.year,
-        ]);
+        var currentDateString = Lang.format(
+            "$1$ $2$ $3$",
+            [
+                dateInfo.day,
+                getMonth(dateInfo.month as Number),
+                dateInfo.year,
+            ]
+        );
 
         var batteryInfo = System.getSystemStats().battery;
 
@@ -201,9 +186,7 @@ class SeasideView extends WatchUi.WatchFace {
         var midOfAccentColor = height - halfAccentColor;
 
         var tinyOrSmallFont = _useLargeFont ? _smallFont : _tinyFont;
-        var dayHeightScale = _useLargeFont
-            ? _dayHeightScaleLargeFont
-            : _dayHeightScale;
+        var dayHeightScale = _useLargeFont ? _dayHeightScaleLargeFont : _dayHeightScale;
 
         if (!_dimensionsInitialized) {
             _hourDimensions = dc.getTextDimensions("0", _largeFont);
@@ -330,15 +313,7 @@ class SeasideView extends WatchUi.WatchFace {
             );
         }
 
-        drawBottomInfo(
-            dc,
-            width,
-            height,
-            middleX,
-            middleY,
-            accentColorStart,
-            tinyOrSmallFont
-        );
+        drawBottomInfo(dc, width, height, middleX, middleY, accentColorStart, tinyOrSmallFont);
 
         // Draw the current date.
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
@@ -371,9 +346,7 @@ class SeasideView extends WatchUi.WatchFace {
         accentColorStart as Number,
         tinyOrSmallFont as WatchUi.FontResource
     ) as Void {
-        var bottomInfoHeightScale = _useLargeFont
-            ? _bottomInfoHeightScaleLargeFont
-            : _bottomInfoHeightScale;
+        var bottomInfoHeightScale = _useLargeFont ? _bottomInfoHeightScaleLargeFont : _bottomInfoHeightScale;
 
         // Botton information (e.g. current steps)
         switch (_bottomInfo) {
@@ -388,8 +361,7 @@ class SeasideView extends WatchUi.WatchFace {
                 dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(
                     middleX,
-                    accentColorStart -
-                        _tinyDimensions[1] / bottomInfoHeightScale,
+                    accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
                     tinyOrSmallFont,
                     text,
                     Graphics.TEXT_JUSTIFY_CENTER
@@ -398,34 +370,29 @@ class SeasideView extends WatchUi.WatchFace {
             case 2:
                 if (Weather has :getCurrentConditions) {
                     var weather = Weather.getCurrentConditions();
-                    var weatherFont = _useLargeFont
-                        ? _weatherFontSmall
-                        : _weatherFontTiny;
+                    var weatherFont = _useLargeFont ? _weatherFontSmall : _weatherFontTiny;
 
                     if (weather != null) {
                         var icon = getWeatherIcon(weather.condition as Number);
-                        var iconWidth = dc.getTextDimensions(
-                            icon,
-                            weatherFont
-                        )[0];
+                        var iconWidth = dc.getTextDimensions(icon, weatherFont)[0];
 
                         var temperature = "" as String;
                         switch (_weatherUnit) {
                             case 0:
-                                temperature = Lang.format("$1$°C", [
-                                    (weather.temperature as Number).format(
-                                        "%d"
-                                    ),
-                                ]);
+                                temperature = Lang.format(
+                                    "$1$°C",
+                                    [
+                                        (weather.temperature as Number).format("%d"),
+                                    ]
+                                );
                                 break;
                             case 1:
-                                temperature = Lang.format("$1$°F", [
-                                    (
-                                        (9.0 / 5.0) *
-                                            (weather.temperature as Float) +
-                                        32.0
-                                    ).format("%d"),
-                                ]);
+                                temperature = Lang.format(
+                                    "$1$°F",
+                                    [
+                                        ((9.0 / 5.0) * (weather.temperature as Float) + 32.0).format("%d"),
+                                    ]
+                                );
                                 break;
                         }
 
@@ -433,9 +400,7 @@ class SeasideView extends WatchUi.WatchFace {
 
                         dc.drawText(
                             middleX - iconWidth * _weatherIconScale,
-                            accentColorStart -
-                                _tinyDimensions[1] /
-                                    (bottomInfoHeightScale * 1.1),
+                            accentColorStart - _tinyDimensions[1] / (bottomInfoHeightScale * 1.1),
                             weatherFont,
                             icon,
                             Graphics.TEXT_JUSTIFY_CENTER
@@ -443,8 +408,7 @@ class SeasideView extends WatchUi.WatchFace {
 
                         dc.drawText(
                             middleX,
-                            accentColorStart -
-                                _tinyDimensions[1] / bottomInfoHeightScale,
+                            accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
                             tinyOrSmallFont,
                             temperature,
                             Graphics.TEXT_JUSTIFY_LEFT
@@ -453,8 +417,7 @@ class SeasideView extends WatchUi.WatchFace {
                 } else {
                     dc.drawText(
                         middleX,
-                        accentColorStart -
-                            _tinyDimensions[1] / bottomInfoHeightScale,
+                        accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
                         tinyOrSmallFont,
                         "NOT SUPPORTED",
                         Graphics.TEXT_JUSTIFY_CENTER
