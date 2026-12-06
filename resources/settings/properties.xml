@@ -15,7 +15,7 @@
 	<property id="SecondDotWidthScale" type="float">3.4</property>
 	<property id="DayHeightScale" type="float">1.1</property>
 	<property id="DayHeightScaleLargeFont" type="float">1.0</property>
-	<property id="BatteryHeightScale" type="float">1.6</property>
+	<property id="BatteryHeightScale" type="float">10.0</property>
 	<property id="BottomInfoHeightScale" type="float">2.8</property>
 	<property id="BottomInfoHeightScaleLargeFont" type="float">2.0</property>
 	<property id="DateHeightScale" type="float">1.5</property>

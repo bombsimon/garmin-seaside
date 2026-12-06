@@ -300,13 +300,15 @@ class SeasideView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_CENTER
         );
 
+        // Battery sits above the hour to leave room for larger week day and
+        // bottom info text.
         if (batteryInfo <= _showBatteryThreshold) {
             var batteryText = Lang.format("$1$%", [batteryInfo.format("%2d")]);
 
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(
                 middleX,
-                middleY + _tinyDimensions[1] / _batteryHeightScale,
+                height / _batteryHeightScale,
                 tinyOrSmallFont,
                 batteryText,
                 Graphics.TEXT_JUSTIFY_CENTER
