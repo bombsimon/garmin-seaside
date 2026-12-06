@@ -598,56 +598,34 @@ class SeasideView extends WatchUi.WatchFace {
         }
     }
 
+    // Indexed by number instead of `Gregorian.DAY_*` and `MONTH_*` since those
+    // constants need API 3.0.0 and crash older devices.
     function getDayOfWeek(dayOfWeek as Number) as String {
-        switch (dayOfWeek) {
-            case Time.Gregorian.DAY_MONDAY:
-                return "M  O  N  D  A  Y";
-            case Time.Gregorian.DAY_TUESDAY:
-                return "T  U E  S  D  A  Y";
-            case Time.Gregorian.DAY_WEDNESDAY:
-                return "W  E  D  N  E  S  D  A  Y";
-            case Time.Gregorian.DAY_THURSDAY:
-                return "T  H  U  R  S  D  A  Y";
-            case Time.Gregorian.DAY_FRIDAY:
-                return "F  R  I  D  A  Y";
-            case Time.Gregorian.DAY_SATURDAY:
-                return "S  A  T  U  R  D A  Y";
-            case Time.Gregorian.DAY_SUNDAY:
-                return "S  U  N  D  A  Y";
+        var days = [
+            "S  U  N  D  A  Y",
+            "M  O  N  D  A  Y",
+            "T  U E  S  D  A  Y",
+            "W  E  D  N  E  S  D  A  Y",
+            "T  H  U  R  S  D  A  Y",
+            "F  R  I  D  A  Y",
+            "S  A  T  U  R  D A  Y",
+        ];
+
+        if (dayOfWeek < 1 || dayOfWeek > days.size()) {
+            return "UNKNOWN";
         }
 
-        return "UNKNOWN";
+        return days[dayOfWeek - 1];
     }
 
     function getMonth(month as Number) as String {
-        switch (month) {
-            case Time.Gregorian.MONTH_JANUARY:
-                return "JAN";
-            case Time.Gregorian.MONTH_FEBRUARY:
-                return "FEB";
-            case Time.Gregorian.MONTH_MARCH:
-                return "MAR";
-            case Time.Gregorian.MONTH_APRIL:
-                return "APR";
-            case Time.Gregorian.MONTH_MAY:
-                return "MAY";
-            case Time.Gregorian.MONTH_JUNE:
-                return "JUN";
-            case Time.Gregorian.MONTH_JULY:
-                return "JUL";
-            case Time.Gregorian.MONTH_AUGUST:
-                return "AUG";
-            case Time.Gregorian.MONTH_SEPTEMBER:
-                return "SEP";
-            case Time.Gregorian.MONTH_OCTOBER:
-                return "OCT";
-            case Time.Gregorian.MONTH_NOVEMBER:
-                return "NOV";
-            case Time.Gregorian.MONTH_DECEMBER:
-                return "DEC";
+        var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+        if (month < 1 || month > months.size()) {
+            return "UNKNOWN";
         }
 
-        return "UNKNOWN";
+        return months[month - 1];
     }
 
     // Called when this View is removed from the screen. Save the
