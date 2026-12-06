@@ -125,6 +125,15 @@ $ monkeyc \
     -y path/to/dev_key.der
 ```
 
+### Neovim
+
+With [`garmin-monkeyc.nvim`](https://github.com/bombsimon/garmin-monkeyc.nvim):
+
+```lua
+:MonkeyC run fr965
+:MonkeyC export
+```
+
 ### VS Code
 
 Or just, as you probably should, install the [VS Code
