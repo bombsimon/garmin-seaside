@@ -1,0 +1,152 @@
+# Every font of the Seaside watch face, built with `gsmith build seaside.toml`.
+# Needs Oswald, Font Awesome 7 Free Solid and Weather Icons installed.
+
+output = "resources/fonts"
+preview_device = "fr965"
+
+[defaults]
+color = "#ffffff"
+spacing = 1
+
+# The design size goes in `output`, the fallback for every watch without its own folder,
+# unless the preset says `fallback = false`.
+
+[screens.large]
+design = "round-454x454"
+sizes = ["round-360x360", "round-390x390", "round-416x416", "rectangle-448x486"]
+
+[screens.small]
+design = "round-240x240"
+fallback = false
+sizes = [
+  "round-208x208", "round-218x218", "round-260x260", "round-280x280",
+  "semiround-215x180", "semioctagon-163x156", "semioctagon-166x166", "semioctagon-176x176",
+  "rectangle-148x205", "rectangle-205x148", "rectangle-240x240", "rectangle-320x360",
+]
+
+# Every size, scaled from one design.
+[screens.all]
+design = "round-454x454"
+include = ["large", "small"]
+
+# Time
+
+[fonts.hour]
+screens = { use = "all", design = "round-416x416" }
+sources = [{ installed = "Oswald-Bold" }]
+text = "0123456789"
+size = 128
+line_height = 0.84375
+y_offset = -47
+
+[fonts.minute]
+screens = "all"
+sources = [{ installed = "Oswald-Regular" }]
+text = "0123456789"
+size = 42
+line_height = 0.85714287
+y_offset = -16
+
+# Date: Date and DateLarge on large watches, one small font for both on small ones
+
+[fonts.date]
+screens = "large"
+sources = [{ installed = "Oswald-Regular" }]
+text = " 0123456789ABCDEFGJLMNOPRSTUVY"
+size = 24
+line_height = 0.875
+y_offset = -9
+
+[fonts.date_large]
+extends = "date"
+size = 42
+line_height = 0.85714287
+y_offset = -16
+
+[fonts.date_small]
+extends = "date"
+screens = "small"
+size = 17
+y_offset = -6
+outputs = ["date", "date_large"]
+
+# Info: day of week, bottom row, battery and weather icons
+
+[fonts.info]
+screens = "large"
+sources = [
+  { installed = "Oswald-Regular" },
+  { installed = "FontAwesome7Free-Solid" },
+  { installed = "WeatherIcons" },
+]
+text = "!@#$[^&*()<>]%-0123456789°ACDEFHIMNOPRSTUWY "
+size = 14
+line_height = 1.5
+
+[fonts.info.glyphs.battery]
+characters = "!"
+font = "FontAwesome7Free-Solid"
+letters = "U+F54B"
+rotation = 270
+
+[fonts.info.glyphs.weather]
+characters = "@#$[^&*()<>]"
+font = "WeatherIcons"
+letters = "ABCDEFGHIJKL"
+scale = 2.5
+y_offset = 4
+
+[fonts.info_large]
+extends = "info"
+screens = "all"
+size = 34
+line_height = 1.5882353
+y_offset = 6
+
+[fonts.info_small]
+extends = "info"
+screens = "small"
+size = 10
+glyphs.weather.y_offset = 3
+outputs = ["info"]
+
+[[preview]]
+font = "Hour"
+text = "13"
+x = 0.363
+y = 0.487
+
+[[preview]]
+font = "Minute"
+text = "37"
+x = 0.588
+y = 0.575
+color = "#ffcb00"
+
+[[preview]]
+font = "Date"
+text = "13 DEC 2026"
+x = 0.5
+y = 0.919
+color = "#dee359"
+
+[[preview]]
+font = "Info"
+text = "S A T U R D A Y"
+x = 0.72
+y = 0.672
+color = "#ffce00"
+
+[[preview]]
+font = "Info"
+text = "@#$^&*()-<>"
+x = 0.542
+y = 0.74
+color = "#ffce00"
+
+[[preview]]
+font = "Info"
+text = "! 1337"
+x = 0.507
+y = 0.8
+color = "#ffce00"

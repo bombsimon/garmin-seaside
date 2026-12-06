@@ -16,23 +16,23 @@ class SeasideView extends WatchUi.WatchFace {
 
     // Watchface fonts
     private var _useLargeFont as Boolean = getPropertyValue("UseLargeFont") as Boolean;
-    private var _largeFont as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.large
+    private var _hourFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.Hour
     ) as WatchUi.FontResource;
-    private var _mediumFont as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.medium
+    private var _minuteFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.Minute
     ) as WatchUi.FontResource;
-    private var _smallFont as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.small
+    private var _dateFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.Date
     ) as WatchUi.FontResource;
-    private var _tinyFont as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.tiny
+    private var _dateLargeFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.DateLarge
     ) as WatchUi.FontResource;
-    private var _weatherFontTiny as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.weatherTiny
+    private var _infoFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.Info
     ) as WatchUi.FontResource;
-    private var _weatherFontSmall as WatchUi.FontResource = WatchUi.loadResource(
-        Rez.Fonts.weatherSmall
+    private var _infoLargeFont as WatchUi.FontResource = WatchUi.loadResource(
+        Rez.Fonts.InfoLarge
     ) as WatchUi.FontResource;
 
     // Watchface customization settings
@@ -56,11 +56,15 @@ class SeasideView extends WatchUi.WatchFace {
     private var _dayHeightScale as Float = getPropertyValue("DayHeightScale") as Float;
     private var _dayHeightScaleLargeFont as Float = getPropertyValue("DayHeightScaleLargeFont") as Float;
     private var _batteryHeightScale as Float = getPropertyValue("BatteryHeightScale") as Float;
+    private var _batteryHeightScaleLargeFont as Float = getPropertyValue(
+        "BatteryHeightScaleLargeFont"
+    ) as Float;
     private var _bottomInfoHeightScale as Float = getPropertyValue("BottomInfoHeightScale") as Float;
     private var _bottomInfoHeightScaleLargeFont as Float = getPropertyValue(
         "BottomInfoHeightScaleLargeFont"
     ) as Float;
     private var _dateHeightScale as Float = getPropertyValue("DateHeightScale") as Float;
+    private var _dateHeightScaleLargeFont as Float = getPropertyValue("DateHeightScaleLargeFont") as Float;
     private var _weatherIconScale as Float = getPropertyValue("WeatherIconScale") as Float;
 
     // Font dimensions are stored as memeber varaibles to only have to load them
@@ -71,6 +75,7 @@ class SeasideView extends WatchUi.WatchFace {
     private var _minuteDimensions as Array<Number> = [0, 0];
     private var _tinyDimensions as Array<Number> = [0, 0];
     private var _dateDimensions as Array<Number> = [0, 0];
+    private var _infoDimensions as Array<Number> = [0, 0];
 
     // Debug settings used to show guide lines and customize any value.
     // Enable debug settings and will load debug properties when settings
@@ -98,6 +103,9 @@ class SeasideView extends WatchUi.WatchFace {
         _weatherUnit = getPropertyValue("WeatherUnit") as Number;
         _accentColor = getPropertyValue("AccentColor") as Number;
         _useLargeFont = getPropertyValue("UseLargeFont") as Boolean;
+
+        // The date font follows the large font setting, so measure it again.
+        _dimensionsInitialized = false;
 
         onDebugSettingsChanged();
 
@@ -127,9 +135,11 @@ class SeasideView extends WatchUi.WatchFace {
         _dayHeightScale = getPropertyValue("DayHeightScale") as Float;
         _dayHeightScaleLargeFont = getPropertyValue("DayHeightScaleLargeFont") as Float;
         _batteryHeightScale = getPropertyValue("BatteryHeightScale") as Float;
+        _batteryHeightScaleLargeFont = getPropertyValue("BatteryHeightScaleLargeFont") as Float;
         _bottomInfoHeightScale = getPropertyValue("BottomInfoHeightScale") as Float;
         _bottomInfoHeightScaleLargeFont = getPropertyValue("BottomInfoHeightScaleLargeFont") as Float;
         _dateHeightScale = getPropertyValue("DateHeightScale") as Float;
+        _dateHeightScaleLargeFont = getPropertyValue("DateHeightScaleLargeFont") as Float;
         _weatherIconScale = getPropertyValue("WeatherIconScale") as Float;
 
         _showDebugLines = getPropertyValue("ShowDebugLines") as Boolean;
@@ -185,14 +195,18 @@ class SeasideView extends WatchUi.WatchFace {
         var halfAccentColor = accentColorHeight / 2;
         var midOfAccentColor = height - halfAccentColor;
 
-        var tinyOrSmallFont = _useLargeFont ? _smallFont : _tinyFont;
+        var infoFont = _useLargeFont ? _infoLargeFont : _infoFont;
+        var dateFont = _useLargeFont ? _dateLargeFont : _dateFont;
         var dayHeightScale = _useLargeFont ? _dayHeightScaleLargeFont : _dayHeightScale;
+        var dateHeightScale = _useLargeFont ? _dateHeightScaleLargeFont : _dateHeightScale;
+        var batteryHeightScale = _useLargeFont ? _batteryHeightScaleLargeFont : _batteryHeightScale;
 
         if (!_dimensionsInitialized) {
-            _hourDimensions = dc.getTextDimensions("0", _largeFont);
-            _minuteDimensions = dc.getTextDimensions("0", _mediumFont);
-            _tinyDimensions = dc.getTextDimensions("0", _mediumFont);
-            _dateDimensions = dc.getTextDimensions("0", _smallFont);
+            _hourDimensions = dc.getTextDimensions("0", _hourFont);
+            _minuteDimensions = dc.getTextDimensions("0", _minuteFont);
+            _tinyDimensions = dc.getTextDimensions("0", _minuteFont);
+            _dateDimensions = dc.getTextDimensions("0", dateFont);
+            _infoDimensions = dc.getTextDimensions("0", infoFont);
             _dimensionsInitialized = true;
         }
 
@@ -233,7 +247,7 @@ class SeasideView extends WatchUi.WatchFace {
         dc.drawText(
             middleX + _hourDimensions[0] / _hourWidthScale,
             middleY - _hourDimensions[1] / _hourHeightScale,
-            _largeFont,
+            _hourFont,
             currentHour,
             Graphics.TEXT_JUSTIFY_RIGHT
         );
@@ -242,8 +256,9 @@ class SeasideView extends WatchUi.WatchFace {
         dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             middleX + _minuteDimensions[0] * _minuteWidthScale,
-            middleY - _minuteDimensions[1] / _minuteHeightScale,
-            _mediumFont,
+            // The minute glyphs start at the top of their line and sit below the middle.
+            middleY + _minuteDimensions[1] / _minuteHeightScale,
+            _minuteFont,
             currentMinute,
             Graphics.TEXT_JUSTIFY_LEFT
         );
@@ -295,7 +310,7 @@ class SeasideView extends WatchUi.WatchFace {
         dc.drawText(
             middleX,
             middleY + _tinyDimensions[1] / dayHeightScale,
-            tinyOrSmallFont,
+            infoFont,
             currentDay,
             Graphics.TEXT_JUSTIFY_CENTER
         );
@@ -308,21 +323,21 @@ class SeasideView extends WatchUi.WatchFace {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(
                 middleX,
-                height / _batteryHeightScale,
-                tinyOrSmallFont,
+                height / batteryHeightScale,
+                infoFont,
                 batteryText,
                 Graphics.TEXT_JUSTIFY_CENTER
             );
         }
 
-        drawBottomInfo(dc, width, height, middleX, middleY, accentColorStart, tinyOrSmallFont);
+        drawBottomInfo(dc, width, height, middleX, middleY, accentColorStart, infoFont);
 
         // Draw the current date.
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             middleX,
-            midOfAccentColor - _dateDimensions[1] / _dateHeightScale,
-            _smallFont,
+            midOfAccentColor - _dateDimensions[1] / dateHeightScale,
+            dateFont,
             currentDateString,
             Graphics.TEXT_JUSTIFY_CENTER
         );
@@ -346,15 +361,17 @@ class SeasideView extends WatchUi.WatchFace {
         middleX as Number,
         middleY as Number or Float,
         accentColorStart as Number,
-        tinyOrSmallFont as WatchUi.FontResource
+        infoFont as WatchUi.FontResource
     ) as Void {
+        // Offset by the info font's own height since small screens use an info
+        // font that doesn't scale with the rest.
         var bottomInfoHeightScale = _useLargeFont ? _bottomInfoHeightScaleLargeFont : _bottomInfoHeightScale;
 
         // Botton information (e.g. current steps)
         switch (_bottomInfo) {
             case 1:
                 var activityInfo = ActivityMonitor.getInfo();
-                var text = Lang.format("#$1$", [activityInfo.steps]);
+                var text = Lang.format("! $1$", [activityInfo.steps]);
 
                 if (_debugMode && !_debugBottomInfoValue.equals("")) {
                     text = _debugBottomInfoValue;
@@ -363,8 +380,8 @@ class SeasideView extends WatchUi.WatchFace {
                 dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(
                     middleX,
-                    accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
-                    tinyOrSmallFont,
+                    accentColorStart - _infoDimensions[1] / bottomInfoHeightScale,
+                    infoFont,
                     text,
                     Graphics.TEXT_JUSTIFY_CENTER
                 );
@@ -372,11 +389,9 @@ class SeasideView extends WatchUi.WatchFace {
             case 2:
                 if (Weather has :getCurrentConditions) {
                     var weather = Weather.getCurrentConditions();
-                    var weatherFont = _useLargeFont ? _weatherFontSmall : _weatherFontTiny;
-
                     if (weather != null) {
                         var icon = getWeatherIcon(weather.condition as Number);
-                        var iconWidth = dc.getTextDimensions(icon, weatherFont)[0];
+                        var iconWidth = dc.getTextDimensions(icon, infoFont)[0];
 
                         var temperature = "" as String;
                         switch (_weatherUnit) {
@@ -402,16 +417,16 @@ class SeasideView extends WatchUi.WatchFace {
 
                         dc.drawText(
                             middleX - iconWidth * _weatherIconScale,
-                            accentColorStart - _tinyDimensions[1] / (bottomInfoHeightScale * 1.1),
-                            weatherFont,
+                            accentColorStart - _infoDimensions[1] / bottomInfoHeightScale,
+                            infoFont,
                             icon,
                             Graphics.TEXT_JUSTIFY_CENTER
                         );
 
                         dc.drawText(
                             middleX,
-                            accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
-                            tinyOrSmallFont,
+                            accentColorStart - _infoDimensions[1] / bottomInfoHeightScale,
+                            infoFont,
                             temperature,
                             Graphics.TEXT_JUSTIFY_LEFT
                         );
@@ -419,8 +434,8 @@ class SeasideView extends WatchUi.WatchFace {
                 } else {
                     dc.drawText(
                         middleX,
-                        accentColorStart - _tinyDimensions[1] / bottomInfoHeightScale,
-                        tinyOrSmallFont,
+                        accentColorStart - _infoDimensions[1] / bottomInfoHeightScale,
+                        infoFont,
                         "NOT SUPPORTED",
                         Graphics.TEXT_JUSTIFY_CENTER
                     );
@@ -511,21 +526,22 @@ class SeasideView extends WatchUi.WatchFace {
         dc.fillCircle(x, y, 3);
     }
 
-    // Convert the weather condition to one of the available icons. This list is
-    // a best effort to resemble the one Garmin uses for their activities:
-    // https://support.garmin.com/en-MY/?faq=1N9a2SxuV90lkQ1s7g3yK8
+    // Convert the weather condition to one of the icons drawn in the info font.
+    // This list is a best effort to resemble the one Garmin uses for their
+    // activities: https://support.garmin.com/en-MY/?faq=1N9a2SxuV90lkQ1s7g3yK8
     function getWeatherIcon(condition as Number) as String {
         switch (condition) {
             case Weather.CONDITION_CLEAR:
             case Weather.CONDITION_MOSTLY_CLEAR:
-            case Weather.CONDITION_PARTLY_CLEAR:
             case Weather.CONDITION_FAIR:
-                return "a";
-            case Weather.CONDITION_CLOUDY:
+                return "<";
+            case Weather.CONDITION_PARTLY_CLEAR:
             case Weather.CONDITION_PARTLY_CLOUDY:
-            case Weather.CONDITION_MOSTLY_CLOUDY:
             case Weather.CONDITION_THIN_CLOUDS:
-                return "d";
+                return "&";
+            case Weather.CONDITION_CLOUDY:
+            case Weather.CONDITION_MOSTLY_CLOUDY:
+                return "@";
             case Weather.CONDITION_FOG:
             case Weather.CONDITION_MIST:
             case Weather.CONDITION_SMOKE:
@@ -534,7 +550,7 @@ class SeasideView extends WatchUi.WatchFace {
             case Weather.CONDITION_DUST:
             case Weather.CONDITION_SAND:
             case Weather.CONDITION_VOLCANIC_ASH:
-                return "c";
+                return "$";
             case Weather.CONDITION_LIGHT_RAIN:
             case Weather.CONDITION_DRIZZLE:
             case Weather.CONDITION_SHOWERS:
@@ -542,19 +558,17 @@ class SeasideView extends WatchUi.WatchFace {
             case Weather.CONDITION_CHANCE_OF_SHOWERS:
             case Weather.CONDITION_CLOUDY_CHANCE_OF_RAIN:
             case Weather.CONDITION_SCATTERED_SHOWERS:
-                return "f";
             case Weather.CONDITION_RAIN:
             case Weather.CONDITION_HEAVY_RAIN:
             case Weather.CONDITION_HEAVY_SHOWERS:
-                return "g";
+                return "*";
             case Weather.CONDITION_SNOW:
             case Weather.CONDITION_LIGHT_SNOW:
             case Weather.CONDITION_HEAVY_SNOW:
-            case Weather.CONDITION_HAIL:
             case Weather.CONDITION_CHANCE_OF_SNOW:
             case Weather.CONDITION_CLOUDY_CHANCE_OF_SNOW:
             case Weather.CONDITION_FLURRIES:
-                return "i";
+                return "(";
             case Weather.CONDITION_RAIN_SNOW:
             case Weather.CONDITION_LIGHT_RAIN_SNOW:
             case Weather.CONDITION_HEAVY_RAIN_SNOW:
@@ -562,25 +576,25 @@ class SeasideView extends WatchUi.WatchFace {
             case Weather.CONDITION_CHANCE_OF_RAIN_SNOW:
             case Weather.CONDITION_CLOUDY_CHANCE_OF_RAIN_SNOW:
             case Weather.CONDITION_SLEET:
-                return "f";
+            case Weather.CONDITION_HAIL:
+            case Weather.CONDITION_WINTRY_MIX:
+            case Weather.CONDITION_ICE:
+            case Weather.CONDITION_ICE_SNOW:
+                return "#";
             case Weather.CONDITION_WINDY:
             case Weather.CONDITION_TORNADO:
             case Weather.CONDITION_HURRICANE:
             case Weather.CONDITION_TROPICAL_STORM:
             case Weather.CONDITION_SANDSTORM:
             case Weather.CONDITION_SQUALL:
-                return "b";
+                return "]";
             case Weather.CONDITION_THUNDERSTORMS:
             case Weather.CONDITION_CHANCE_OF_THUNDERSTORMS:
             case Weather.CONDITION_SCATTERED_THUNDERSTORMS:
-                return "k";
-            case Weather.CONDITION_WINTRY_MIX:
-            case Weather.CONDITION_ICE:
-            case Weather.CONDITION_ICE_SNOW:
-                return "j";
+                return ")";
             case Weather.CONDITION_UNKNOWN:
             default:
-                return "l";
+                return "";
         }
     }
 

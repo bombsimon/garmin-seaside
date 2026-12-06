@@ -15,45 +15,84 @@ document where font and sizes can be found.
 
 ## Font
 
-The font used is [Oswald](https://fonts.google.com/specimen/Oswald). It's
-created with [BMFont](http://www.angelcode.com/products/bmfont/) with unique
-size per resolution. To get as little maintenance as possible, I tried to set
-all padding with relativity to the size of the text. This works on most
-resolutions but probably not all.
+The font used is [Oswald](https://fonts.google.com/specimen/Oswald). Fonts
+are made with Glyphsmith, and every font of the face is in one project,
+`seaside.toml`:
 
-See each resource `.fnt` file for size.
+| Font           | Font id             | Used for                                    |
+| -------------- | ------------------- | ------------------------------------------- |
+| `hour`         | `Hour`              | Hour                                        |
+| `minute`       | `Minute`            | Minute                                      |
+| `date`         | `Date`              | Date                                        |
+| `date_large`   | `DateLarge`         | Date with large font                        |
+| `date_small`   | `Date`, `DateLarge` | Date on screens below 360                   |
+| `info`         | `Info`              | Week day, bottom info and battery           |
+| `info_small`   | `Info`              | Week day, bottom info and battery below 360 |
+| `info_large`   | `InfoLarge`         | Week day, bottom info and battery, large    |
+
+Each font is designed for one screen and scaled to every other screen size the
+watch face supports, listed as screen presets in the project. Building writes
+each size to the matching `resources-<shape>-<width>x<height>/fonts` folder,
+keeping `fonts.xml` and its `filter` up to date. The size it was designed for
+goes in `resources/fonts`.
+
+Scaling straight down from 454 makes the normal text and date too small on
+screens below 360, so those screens get their own date and info fonts
+designed for 240. Their 240 size goes in its own `resources-round-240x240`
+folder instead (`fallback = false`), and the small date is exported as both
+`Date` and `DateLarge` since a larger one doesn't fit the band.
+
+Rebuild every font with:
+
+```sh
+gsmith build seaside.toml
+```
+
+The project refers to installed fonts, so `Oswald`, `FontAwesome7Free-Solid`
+([Font Awesome Free](https://fontawesome.com/download)) and `WeatherIcons`
+([Weather Font](https://github.com/Weatherfonts/weather-font)) need to be
+installed. A new screen size is added to a preset's `sizes`, and `gsmith` only
+fills in a `fonts.xml` that already exists, so create an empty
+`<fonts></fonts>` one in a new folder first. Open the project in the
+Glyphsmith studio to edit the fonts on a mockup of the face.
 
 ### Icon map
 
-The `small` font is manually patched with a glyph for bottom info icons. This
-process is tedious and requires the step icon to be added to the font and
-manually adding bounds for it.
+The info fonts draw icons from other fonts in place of characters the watch
+face doesn't otherwise use. The steps icon is `shoe-prints` from [Font Awesome
+Free](https://fontawesome.com/icons/shoe-prints?s=solid) and the weather icons
+are from [Weather Font](https://github.com/Weatherfonts/weather-font).
 
-| Icon | Char id | Character |
-| ---- | ------- | --------- |
-| Step | 35      | `#`       |
-
-Pack steps icon into font small, manually tracing its boundaries.
-
-### Weather icons
-
-Weather icons are using the [Weather Icon
-Font](https://erikflowers.github.io/weather-icons/)
+| Icon           | Character |
+| -------------- | --------- |
+| Steps          | `!`       |
+| Cloudy         | `@`       |
+| Rain and snow  | `#`       |
+| Fog            | `$`       |
+| Clear (night)  | `[`       |
+| Cloudy (night) | `^`       |
+| Partly cloudy  | `&`       |
+| Rain           | `*`       |
+| Snow           | `(`       |
+| Thunderstorm   | `)`       |
+| Clear          | `<`       |
+| Sunrise        | `>`       |
+| Windy          | `]`       |
 
 ## Features
 
--   Show current time, date and name of day
--   Multiple color selections
--   Configure when to show battery level (including always or never)
--   Option to increase font size for better readability
--   Option to show step count
+- Show current time, date and name of day
+- Multiple color selections
+- Configure when to show battery level (including always or never)
+- Option to increase font size for better readability
+- Option to show step count
 
 ## Links and References
 
--   [Connect IQ Programmers
-    Guide](https://developer.garmin.com/connect-iq/programmers-guide/)
--   [API documentation](https://developer.garmin.com/connect-iq/api-docs/)
--   [Screen sizes](https://developer.garmin.com/connect-iq/compatible-devices/)
+- [Connect IQ Programmers
+  Guide](https://developer.garmin.com/connect-iq/programmers-guide/)
+- [API documentation](https://developer.garmin.com/connect-iq/api-docs/)
+- [Screen sizes](https://developer.garmin.com/connect-iq/compatible-devices/)
 
 ## Build and run
 

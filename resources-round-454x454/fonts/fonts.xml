@@ -1,0 +1,3 @@
+<fonts>
+    <font id="Hour" filename="hour.fnt" filter="0123456789" antialias="true" />
+</fonts>

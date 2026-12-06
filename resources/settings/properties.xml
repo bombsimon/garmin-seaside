@@ -6,19 +6,21 @@
 	<property id="UseLargeFont" type="boolean">false</property>
 
 	<property id="HourWidthScale" type="float">2.0</property>
-	<property id="HourHeightScale" type="float">1.7</property>
-	<property id="MinuteWidthScale" type="float">2.3</property>
-	<property id="MinuteHeightScale" type="float">7.0</property>
+	<property id="HourHeightScale" type="float">1.63</property>
+	<property id="MinuteWidthScale" type="float">2.2</property>
+	<property id="MinuteHeightScale" type="float">3.36</property>
 	<property id="DotSizeScale" type="float">90</property>
-	<property id="DotHeightScale" type="float">11.0</property>
-	<property id="FirstDotWidthScale" type="float">2.8</property>
-	<property id="SecondDotWidthScale" type="float">3.4</property>
-	<property id="DayHeightScale" type="float">1.1</property>
-	<property id="DayHeightScaleLargeFont" type="float">1.0</property>
+	<property id="DotHeightScale" type="float">5.5</property>
+	<property id="FirstDotWidthScale" type="float">2.67</property>
+	<property id="SecondDotWidthScale" type="float">3.25</property>
+	<property id="DayHeightScale" type="float">0.53</property>
+	<property id="DayHeightScaleLargeFont" type="float">0.69</property>
 	<property id="BatteryHeightScale" type="float">10.0</property>
-	<property id="BottomInfoHeightScale" type="float">2.8</property>
-	<property id="BottomInfoHeightScaleLargeFont" type="float">2.0</property>
-	<property id="DateHeightScale" type="float">1.5</property>
+	<property id="BatteryHeightScaleLargeFont" type="float">15.5</property>
+	<property id="BottomInfoHeightScale" type="float">0.89</property>
+	<property id="BottomInfoHeightScaleLargeFont" type="float">0.83</property>
+	<property id="DateHeightScale" type="float">1.37</property>
+	<property id="DateHeightScaleLargeFont" type="float">1.64</property>
 	<property id="WeatherIconScale" type="float">0.6</property>
 
 	<property id="AccentColorHex" type="string"></property>

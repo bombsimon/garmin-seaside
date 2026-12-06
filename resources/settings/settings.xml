@@ -65,6 +65,9 @@
     <setting propertyKey="@Properties.BatteryHeightScale" title="Battery height scale">
         <settingConfig type="numeric" />
     </setting>
+    <setting propertyKey="@Properties.BatteryHeightScaleLargeFont" title="Battery height scale large font">
+        <settingConfig type="numeric" />
+    </setting>
     <setting propertyKey="@Properties.BottomInfoHeightScale" title="Bottom info height scale">
         <settingConfig type="numeric" />
     </setting>
@@ -72,6 +75,9 @@
         <settingConfig type="numeric" />
     </setting>
     <setting propertyKey="@Properties.DateHeightScale" title="Date height scale">
+        <settingConfig type="numeric" />
+    </setting>
+    <setting propertyKey="@Properties.DateHeightScaleLargeFont" title="Date height scale large font">
         <settingConfig type="numeric" />
     </setting>
     <setting propertyKey="@Properties.WeatherIconScale" title="Weather info padding scale">
