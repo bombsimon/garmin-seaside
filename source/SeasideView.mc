@@ -290,7 +290,7 @@ class SeasideView extends WatchUi.WatchFace {
                 if (drawEvenLines && i % 2 == 0) {
                     // Draw on even pixel rows for first 2 minutes of cycle
                     shouldDrawLine = true;
-                } else if (!drawEvenLines && i % 2 == 1) {
+                } else if (!drawEvenLines && i % 2 == 1) { // rafiki: ignore[if-same-then-else]
                     // Draw on odd pixel rows for next 2 minutes of cycle
                     shouldDrawLine = true;
                 }
@@ -441,6 +441,7 @@ class SeasideView extends WatchUi.WatchFace {
                     );
                 }
 
+                break;
             default:
                 break;
         }
