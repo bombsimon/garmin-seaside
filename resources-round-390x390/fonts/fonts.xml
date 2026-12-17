@@ -3,6 +3,6 @@
     <font id="Minute" filename="minute.fnt" filter="0123456789" antialias="true" />
     <font id="Date" filename="date.fnt" filter=" 0123456789ABCDEFGJLMNOPRSTUVY" antialias="true" />
     <font id="DateLarge" filename="date_large.fnt" filter=" 0123456789ABCDEFGJLMNOPRSTUVY" antialias="true" />
-    <font id="Info" filename="info.fnt" filter="!@#$[^&amp;*()&lt;&gt;]%-0123456789°ACDEFHIMNOPRSTUWY " antialias="true" />
-    <font id="InfoLarge" filename="info_large.fnt" filter="!@#$[^&amp;*()&lt;&gt;]%-0123456789°ACDEFHIMNOPRSTUWY " antialias="true" />
+    <font id="Info" filename="info.fnt" filter="!@#$[^&amp;*()&lt;&gt;]=~+%-0123456789°ACDEFHIMNOPRSTUWY " antialias="true" />
+    <font id="InfoLarge" filename="info_large.fnt" filter="!@#$[^&amp;*()&lt;&gt;]=~+%-0123456789°ACDEFHIMNOPRSTUWY " antialias="true" />
 </fonts>

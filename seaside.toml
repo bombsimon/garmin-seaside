@@ -79,11 +79,11 @@ sources = [
   { installed = "FontAwesome7Free-Solid" },
   { installed = "WeatherIcons" },
 ]
-text = "!@#$[^&*()<>]%-0123456789°ACDEFHIMNOPRSTUWY "
+text = "!@#$[^&*()<>]=~+%-0123456789°ACDEFHIMNOPRSTUWY "
 size = 14
 line_height = 1.5
 
-[fonts.info.glyphs.battery]
+[fonts.info.glyphs.steps]
 characters = "!"
 font = "FontAwesome7Free-Solid"
 letters = "U+F54B"
@@ -95,6 +95,12 @@ font = "WeatherIcons"
 letters = "ABCDEFGHIJKL"
 scale = 2.5
 y_offset = 4
+
+# Weather Font has no plain wind, fog or thermometer icon
+[fonts.info.glyphs.weather_extra]
+characters = "=~+"
+font = "FontAwesome7Free-Solid"
+letters = "U+F72E U+F75F U+F2C9"
 
 [fonts.info_large]
 extends = "info"

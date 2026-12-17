@@ -551,7 +551,7 @@ class SeasideView extends WatchUi.WatchFace {
             case Weather.CONDITION_DUST:
             case Weather.CONDITION_SAND:
             case Weather.CONDITION_VOLCANIC_ASH:
-                return "$";
+                return "~";
             case Weather.CONDITION_LIGHT_RAIN:
             case Weather.CONDITION_DRIZZLE:
             case Weather.CONDITION_SHOWERS:
@@ -582,20 +582,21 @@ class SeasideView extends WatchUi.WatchFace {
             case Weather.CONDITION_ICE:
             case Weather.CONDITION_ICE_SNOW:
                 return "#";
-            case Weather.CONDITION_WINDY:
             case Weather.CONDITION_TORNADO:
+                return "]";
+            case Weather.CONDITION_WINDY:
             case Weather.CONDITION_HURRICANE:
             case Weather.CONDITION_TROPICAL_STORM:
             case Weather.CONDITION_SANDSTORM:
             case Weather.CONDITION_SQUALL:
-                return "]";
+                return "=";
             case Weather.CONDITION_THUNDERSTORMS:
             case Weather.CONDITION_CHANCE_OF_THUNDERSTORMS:
             case Weather.CONDITION_SCATTERED_THUNDERSTORMS:
                 return ")";
             case Weather.CONDITION_UNKNOWN:
             default:
-                return "";
+                return "+";
         }
     }
 

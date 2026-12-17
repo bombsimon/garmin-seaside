@@ -59,25 +59,29 @@ Glyphsmith studio to edit the fonts on a mockup of the face.
 ### Icon map
 
 The info fonts draw icons from other fonts in place of characters the watch
-face doesn't otherwise use. The steps icon is `shoe-prints` from [Font Awesome
-Free](https://fontawesome.com/icons/shoe-prints?s=solid) and the weather icons
-are from [Weather Font](https://github.com/Weatherfonts/weather-font).
+face doesn't otherwise use. Most weather icons are from [Weather
+Font](https://github.com/Weatherfonts/weather-font). It has no plain wind, fog
+or thermometer icon, so those come from [Font Awesome
+Free](https://fontawesome.com/search?ic=free) along with the steps icon.
 
-| Icon           | Character |
-| -------------- | --------- |
-| Steps          | `!`       |
-| Cloudy         | `@`       |
-| Rain and snow  | `#`       |
-| Fog            | `$`       |
-| Clear (night)  | `[`       |
-| Cloudy (night) | `^`       |
-| Partly cloudy  | `&`       |
-| Rain           | `*`       |
-| Snow           | `(`       |
-| Thunderstorm   | `)`       |
-| Clear          | `<`       |
-| Sunrise        | `>`       |
-| Windy          | `]`       |
+| Icon           | Character | Font                                                                                      |
+| -------------- | --------- | ----------------------------------------------------------------------------------------- |
+| Steps          | `!`       | Font Awesome [`shoe-prints`](https://fontawesome.com/icons/shoe-prints?s=solid)           |
+| Cloudy         | `@`       | Weather Font                                                                              |
+| Rain and snow  | `#`       | Weather Font                                                                              |
+| Haze (unused)  | `$`       | Weather Font                                                                              |
+| Clear (night)  | `[`       | Weather Font                                                                              |
+| Cloudy (night) | `^`       | Weather Font                                                                              |
+| Partly cloudy  | `&`       | Weather Font                                                                              |
+| Rain           | `*`       | Weather Font                                                                              |
+| Snow           | `(`       | Weather Font                                                                              |
+| Thunderstorm   | `)`       | Weather Font                                                                              |
+| Clear          | `<`       | Weather Font                                                                              |
+| Sunrise        | `>`       | Weather Font                                                                              |
+| Tornado        | `]`       | Weather Font                                                                              |
+| Windy          | `=`       | Font Awesome [`wind`](https://fontawesome.com/icons/wind?s=solid)                         |
+| Fog            | `~`       | Font Awesome [`smog`](https://fontawesome.com/icons/smog?s=solid)                         |
+| Unknown        | `+`       | Font Awesome [`temperature-half`](https://fontawesome.com/icons/temperature-half?s=solid) |
 
 ## Features
 
