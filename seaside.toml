@@ -51,7 +51,7 @@ y_offset = -16
 
 [fonts.date]
 screens = "large"
-sources = [{ installed = "Oswald-Regular" }]
+sources = [{ installed = "Oswald-Light" }]
 text = " 0123456789ABCDEFGJLMNOPRSTUVY"
 size = 24
 line_height = 0.875
