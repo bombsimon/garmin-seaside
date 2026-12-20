@@ -51,8 +51,7 @@ class SeasideView extends WatchUi.WatchFace {
     private var _minuteHeightScale as Float = getPropertyValue("MinuteHeightScale") as Float;
     private var _dotSizeScale as Float = getPropertyValue("DotSizeScale") as Float;
     private var _dotHeightScale as Float = getPropertyValue("DotHeightScale") as Float;
-    private var _firstDotWidthScale as Float = getPropertyValue("FirstDotWidthScale") as Float;
-    private var _secondDotWidthScale as Float = getPropertyValue("SecondDotWidthScale") as Float;
+    private var _dotSpacingScale as Float = getPropertyValue("DotSpacingScale") as Float;
     private var _dayHeightScale as Float = getPropertyValue("DayHeightScale") as Float;
     private var _dayHeightScaleLargeFont as Float = getPropertyValue("DayHeightScaleLargeFont") as Float;
     private var _batteryHeightScale as Float = getPropertyValue("BatteryHeightScale") as Float;
@@ -130,8 +129,7 @@ class SeasideView extends WatchUi.WatchFace {
         _minuteWidthScale = getPropertyValue("MinuteWidthScale") as Float;
         _minuteHeightScale = getPropertyValue("MinuteHeightScale") as Float;
         _dotHeightScale = getPropertyValue("DotHeightScale") as Float;
-        _firstDotWidthScale = getPropertyValue("FirstDotWidthScale") as Float;
-        _secondDotWidthScale = getPropertyValue("SecondDotWidthScale") as Float;
+        _dotSpacingScale = getPropertyValue("DotSpacingScale") as Float;
         _dayHeightScale = getPropertyValue("DayHeightScale") as Float;
         _dayHeightScaleLargeFont = getPropertyValue("DayHeightScaleLargeFont") as Float;
         _batteryHeightScale = getPropertyValue("BatteryHeightScale") as Float;
@@ -253,9 +251,10 @@ class SeasideView extends WatchUi.WatchFace {
         );
 
         // Draw the minute digits.
+        var minuteX = (middleX + _minuteDimensions[0] * _minuteWidthScale).toNumber();
         dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
-            middleX + _minuteDimensions[0] * _minuteWidthScale,
+            minuteX,
             // The minute glyphs start at the top of their line and sit below the middle.
             middleY + _minuteDimensions[1] / _minuteHeightScale,
             _minuteFont,
@@ -263,21 +262,17 @@ class SeasideView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_LEFT
         );
 
-        // Draw the two dots above the minute digits.
-        dc.setColor(_accentColor, _accentColor);
-        dc.fillRectangle(
-            middleX + _minuteDimensions[0] * _firstDotWidthScale,
-            middleY - _minuteDimensions[1] / _dotHeightScale,
-            width / _dotSizeScale,
-            width / _dotSizeScale
-        );
+        // Draw the two dots centered above the minute digits. The digits differ
+        // in width so the center depends on the current minute.
+        var minuteTextWidth = dc.getTextWidthInPixels(currentMinute, _minuteFont);
+        var dotSize = (width / _dotSizeScale).toNumber();
+        var dotSpacing = Math.round(_minuteDimensions[0] * _dotSpacingScale).toNumber();
+        var firstDotX = minuteX + (minuteTextWidth - dotSpacing - dotSize) / 2;
+        var dotY = (middleY - _minuteDimensions[1] / _dotHeightScale).toNumber();
 
-        dc.fillRectangle(
-            middleX + _minuteDimensions[0] * _secondDotWidthScale,
-            middleY - _minuteDimensions[1] / _dotHeightScale,
-            width / _dotSizeScale,
-            width / _dotSizeScale
-        );
+        dc.setColor(_accentColor, _accentColor);
+        dc.fillRectangle(firstDotX, dotY, dotSize, dotSize);
+        dc.fillRectangle(firstDotX + dotSpacing, dotY, dotSize, dotSize);
 
         if (_isInLowPowerMode) {
             // Create a 4-minute cycle: 0-1 min (even), 2-3 min (odd), repeat

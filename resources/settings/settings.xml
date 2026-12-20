@@ -50,10 +50,7 @@
     <setting propertyKey="@Properties.DotHeightScale" title="Dot height scale">
         <settingConfig type="numeric" />
     </setting>
-    <setting propertyKey="@Properties.FirstDotWidthScale" title="First dot width scale">
-        <settingConfig type="numeric" />
-    </setting>
-    <setting propertyKey="@Properties.SecondDotWidthScale" title="Second dot width scale">
+    <setting propertyKey="@Properties.DotSpacingScale" title="Dot spacing scale">
         <settingConfig type="numeric" />
     </setting>
     <setting propertyKey="@Properties.DayHeightScale" title="Day height scale">

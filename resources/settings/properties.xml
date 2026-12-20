@@ -11,8 +11,7 @@
 	<property id="MinuteHeightScale" type="float">3.36</property>
 	<property id="DotSizeScale" type="float">90</property>
 	<property id="DotHeightScale" type="float">5.5</property>
-	<property id="FirstDotWidthScale" type="float">2.67</property>
-	<property id="SecondDotWidthScale" type="float">3.25</property>
+	<property id="DotSpacingScale" type="float">0.58</property>
 	<property id="DayHeightScale" type="float">0.53</property>
 	<property id="DayHeightScaleLargeFont" type="float">0.69</property>
 	<property id="BatteryHeightScale" type="float">10.0</property>
