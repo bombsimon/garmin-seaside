@@ -7,11 +7,7 @@ thought it looked so nice. The mockup exposes a
 [Figma](https://www.figma.com/file/LtmMgqxkZYt072YPx3A65uyQ/Digital-Watch-face?node-id=0%3A1)
 document where font and sizes can be found.
 
-<p float="left">
-    <img src="./screenshots/fr965.png" alt="yellow" width="200"/>
-    <img src="./screenshots/fr965-mint.png" alt="yellow" width="200"/>
-    <img src="./screenshots/fr965-red.png" alt="yellow" width="200"/>
-</p>
+![Seaside in red, yellow and mint](./screenshots/hero.png)
 
 ## Font
 
