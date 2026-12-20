@@ -18,7 +18,7 @@
     <setting propertyKey="@Properties.WeatherUnit" title="@Strings.WeatherUnitSettingTitle">
         <settingConfig type="list">
             <listEntry value="0">@Strings.WeatherUnitCelsius</listEntry>
-            <listEntry value="1">@Strings.WeatherUnitFarenheit</listEntry>
+            <listEntry value="1">@Strings.WeatherUnitFahrenheit</listEntry>
         </settingConfig>
     </setting>
 

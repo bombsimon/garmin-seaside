@@ -14,7 +14,7 @@
 
     <string id="WeatherUnitSettingTitle">Temperature unit</string>
     <string id="WeatherUnitCelsius">Celsius</string>
-    <string id="WeatherUnitFarenheit">Farenheit</string>
+    <string id="WeatherUnitFahrenheit">Fahrenheit</string>
 
     <string id="ShowBatteryThresholdTitle">Show battery threshold (0 = never, 100 = always)</string>
 
