@@ -36,7 +36,7 @@ screens = { use = "all", design = "round-416x416" }
 sources = [{ installed = "Oswald-Bold" }]
 text = "0123456789"
 size = 128
-line_height = 0.84375
+line_height = 0.85
 y_offset = -47
 
 [fonts.minute]
@@ -118,7 +118,7 @@ outputs = ["info"]
 
 [[preview]]
 font = "Hour"
-text = "13"
+text = "15"
 x = 0.363
 y = 0.487
 
