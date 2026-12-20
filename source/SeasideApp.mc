@@ -36,4 +36,10 @@ class SeasideApp extends Application.AppBase {
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [mView];
     }
+
+    // Opened from the watch face settings on the watch itself.
+    (:on_device_settings)
+    function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
+        return [new SeasideSettingsMenu(), new SeasideSettingsDelegate()];
+    }
 }

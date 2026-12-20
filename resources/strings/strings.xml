@@ -19,4 +19,11 @@
     <string id="ShowBatteryThresholdTitle">Show battery threshold (0 = never, 100 = always)</string>
 
     <string id="UseLargeFontTitle">Use large font</string>
+
+    <!-- Settings on the watch -->
+    <string id="SettingsMenuTitle">Settings</string>
+    <string id="ShowBatteryMenuTitle">Show battery</string>
+    <string id="ShowBatteryNever">Never</string>
+    <string id="ShowBatteryAlways">Always</string>
+    <string id="ShowBatteryBelow">$1$% or less</string>
 </strings>

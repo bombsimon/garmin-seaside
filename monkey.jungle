@@ -7,14 +7,34 @@ base.excludeAnnotations = object_store
 
 # But for resources that doesn't support properties, exclude those instead (and
 # not object_store)
-d2bravo.excludeAnnotations = properties_and_storaged
-d2bravo_titanium.excludeAnnotations = properties_and_storaged
-fenix3.excludeAnnotations = properties_and_storaged
-fenix3_hr.excludeAnnotations = properties_and_storaged
-fr230.excludeAnnotations = properties_and_storaged
-fr235.excludeAnnotations = properties_and_storaged
-fr45.excludeAnnotations = properties_and_storaged
-fr630.excludeAnnotations = properties_and_storaged
-fr920xt.excludeAnnotations = properties_and_storaged
-garminswim2.excludeAnnotations = properties_and_storaged
-vivoactive.excludeAnnotations = properties_and_storaged
+d2bravo.excludeAnnotations = properties_and_storaged;on_device_settings
+d2bravo_titanium.excludeAnnotations = properties_and_storaged;on_device_settings
+fenix3.excludeAnnotations = properties_and_storaged;on_device_settings
+fenix3_hr.excludeAnnotations = properties_and_storaged;on_device_settings
+fr230.excludeAnnotations = properties_and_storaged;on_device_settings
+fr235.excludeAnnotations = properties_and_storaged;on_device_settings
+fr45.excludeAnnotations = properties_and_storaged;on_device_settings
+fr630.excludeAnnotations = properties_and_storaged;on_device_settings
+fr920xt.excludeAnnotations = properties_and_storaged;on_device_settings
+garminswim2.excludeAnnotations = properties_and_storaged;on_device_settings
+vivoactive.excludeAnnotations = properties_and_storaged;on_device_settings
+
+# Settings on the watch need API level 3.2.
+approachs60.excludeAnnotations = object_store;on_device_settings
+approachs62.excludeAnnotations = object_store;on_device_settings
+d2charlie.excludeAnnotations = object_store;on_device_settings
+d2delta.excludeAnnotations = object_store;on_device_settings
+d2deltapx.excludeAnnotations = object_store;on_device_settings
+d2deltas.excludeAnnotations = object_store;on_device_settings
+descentmk1.excludeAnnotations = object_store;on_device_settings
+fenix5.excludeAnnotations = object_store;on_device_settings
+fenix5s.excludeAnnotations = object_store;on_device_settings
+fenix5x.excludeAnnotations = object_store;on_device_settings
+fenixchronos.excludeAnnotations = object_store;on_device_settings
+fr645.excludeAnnotations = object_store;on_device_settings
+fr735xt.excludeAnnotations = object_store;on_device_settings
+fr935.excludeAnnotations = object_store;on_device_settings
+vivoactive3.excludeAnnotations = object_store;on_device_settings
+vivoactive3d.excludeAnnotations = object_store;on_device_settings
+vivoactive3mlte.excludeAnnotations = object_store;on_device_settings
+vivoactive_hr.excludeAnnotations = object_store;on_device_settings

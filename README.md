@@ -90,6 +90,7 @@ Free](https://fontawesome.com/search?ic=free) along with the steps icon.
 - Configure when to show battery level (including always or never)
 - Option to increase font size for better readability
 - Option to show step count
+- Change settings on the watch itself (requires API level 3.2)
 
 ## Links and References
 
