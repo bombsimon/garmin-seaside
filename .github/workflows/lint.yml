@@ -17,7 +17,7 @@ jobs:
 
       - name: Install rafiki
         run: |
-          curl -LsSf https://github.com/bombsimon/monkey-c-rs/releases/latest/download/rafiki-installer.sh | sh
+          curl -LsSf https://github.com/bombsimon/rafiki/releases/latest/download/rafiki-installer.sh | sh
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
       - name: Check formatting
